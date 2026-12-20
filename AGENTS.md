@@ -25,3 +25,11 @@ Source library of reusable agents (`*.agent.md`) and skills (`SKILL.md`) that ot
 ## Verification
 
 No tests or build. After a change, grep for stale paths (`grep -rn "skills/" .agents README.md docs`) and confirm every `[link](path)` in `README.md` and `docs/` resolves.
+
+## Project Documentation
+
+- Keep setup and usage in `README.md`. Record notable library changes in the root `CHANGELOG.md`. Use `check-changelog-versioning` for categories and release checks.
+- Read relevant [design decisions](docs/DECISIONS.md) before changing behavior or architecture. Offer to record surprising trade-offs that are costly to reverse. Use `record-decision` for confirmed choices and reversals.
+- Use `grill-with-docs` for requested design interviews and `domain-modeling` for ambiguous terms. Create `docs/GLOSSARY.md` only on explicit request. Keep definitions free of implementation details.
+- For optional local investigations, use `to-spec` to capture the question and acceptance and rejection criteria in `docs/experiment/<idea>/SPEC.md`. Use `to-tickets` for a sibling `TICKETS.md` only when independent slices and their dependencies help.
+- Wait for explicit acceptance even if checks pass. Use `record-decision` to preserve the outcome. Retire only the reviewed experiment after preserving evidence, resolving open work and checking references.

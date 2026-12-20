@@ -245,7 +245,7 @@ webapp/
 - Commit messages format: use [Conventional Commits Specification](https://www.conventionalcommits.org/en/v1.0.0/#specification).
 
 ## Project Documentation
-- Use `README.md` for setup and usage. Record notable changes in `CHANGELOG.md` and protect agreed behavior with tests.
+- Use `README.md` for setup and usage. Protect agreed behavior with tests. Record notable changes in each affected non-test project’s `CHANGELOG.md` beside its manifest, following established locations and names where they differ.
 - Read relevant [design decisions](docs/DECISIONS.md) before changing established behavior. Offer to record a confirmed trade-off when it is surprising and costly to reverse. Keep prior IDs and mark superseded choices.
 - Use an existing glossary for domain terms. Create `docs/GLOSSARY.md` only on explicit request.
 - For an optional investigation, capture the question and acceptance and rejection criteria in `docs/experiment/<idea>/SPEC.md`. Add a sibling `TICKETS.md` only when independently verifiable slices and their dependencies help.

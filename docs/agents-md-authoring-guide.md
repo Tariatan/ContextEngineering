@@ -54,7 +54,7 @@ Neither replaces `AGENTS.md`: use instruction files (in sub-directories when nee
 
 &cross; If it governs how an **outside consumer** uses this repository as a library -> use `SKILL.md`.
 
-&cross; If it's dated trade-off history explaining _why_ the code looks the way it does -> use `MEMORY.md`.
+&cross; Put confirmed design choices and their rationale in `docs/DECISIONS.md`. Keep delivery history in the changelog.
 
 &cross; If it's already documented elsewhere (architecture docs, design records or the `README`), it doesn't belong here.
 
@@ -62,7 +62,7 @@ Neither replaces `AGENTS.md`: use instruction files (in sub-directories when nee
 
 &cross; If it restates what the agent already does correctly, don't.
 
-> A piece of knowledge can fit more than one of the context primitives, e.g. a rule whose reasoning doubles as useful trade-off history. Don't duplicate it: put the rule in `AGENTS.md`, and let `MEMORY.md` carry only the surrounding _history_, or the two copies will drift out of sync.
+> Keep the working rule in `AGENTS.md` and the reasoning in `docs/DECISIONS.md`. Link to the relevant decision when the rule needs context.
 
 ---
 
@@ -95,8 +95,8 @@ When authoring an `AGENTS.md` file, adhere strictly to the following constraints
       > Governs terminal behavior, workspace CLI shortcuts (e.g., `pnpm dlx turbo run where`), git commit styles, PR title formatting.
   5. **Testing & Quality Gates**
       > Defines unit testing requirements, coverage thresholds, and test runner commands to execute before submitting code.
-  6. **Context & Memory References**
-      > Bottom Anchor. Houses lazy-loading pointers to dynamic execution state (`.agents/memory.md` and `.agents/skills/`).
+  6. **Project Documentation**
+      > Require `docs/DECISIONS.md` at the root of the documentation tree. Start with `# Design Decisions` if there are no confirmed choices. Describe optional glossary and experiment paths without creating them.
 - **Rationale:** To maximize LLM attention efficiency and maintain consistency across repositories.
 - **Guideline:** Include only the relevant sections with instructions that are not already covered by existing documentation. None of them are mandatory, but whichever you include, keep them in this order. Copy [agents-template.md](templates/agents-template.md) as the starting point: it already encodes this ordering.
 
@@ -126,7 +126,7 @@ Every rule needs an observable condition or a concrete prohibition. Be precise a
 
 ### Progressive disclosure (lazy-loading)
 
-Don't copy or reference other human-facing docs. Provide context _just-in-time_, not _just-in-case_. Telling the agent to "read the README" wastes context-window tokens on every request. Establish clear boundaries instead so the agent knows where to find high-level domain information without reading it immediately.
+Point to a document only when a specific task needs it. State when to consult it and avoid copying the contents.
 
 ```markdown
 <!-- BAD -->
@@ -136,7 +136,7 @@ Don't copy or reference other human-facing docs. Provide context _just-in-time_,
 
 <!-- GOOD -->
 
-- High-level architecture and project purpose: see `README.md`. Do not read it unless the task is to update that documentation.
+- Consult `README.md` for setup and usage when preparing a new environment or changing user-facing commands.
 - For calibration uncertainty rules, see [calibration-guidelines.md](docs/calibration-guidelines.md).
 ```
 
@@ -241,16 +241,15 @@ webapp/
 ## Core Principles & Safety Boundaries
 - Do NOT modify existing test infrastructure files without explicit human approval.
 
-## Architecture & Design Patterns
-- Architectural decisions and development practices: see [architecture docs](docs/architecture/index.md).
-- Coding guidelines and design decision records: see [coding guidelines](docs/coding-guidelines.md).
-
 ## Development & Workflow Conventions
 - Commit messages format: use [Conventional Commits Specification](https://www.conventionalcommits.org/en/v1.0.0/#specification).
 
-## Context & Memory References
-- Active decisions & trade-off history: see [.agents/memory.md](.agents/memory.md).
-- Shared skills: see [.agents/skills/](.agents/skills/).
+## Project Documentation
+- Use `README.md` for setup and usage. Record notable changes in `CHANGELOG.md` and protect agreed behavior with tests.
+- Read relevant [design decisions](docs/DECISIONS.md) before changing established behavior. Offer to record a confirmed trade-off when it is surprising and costly to reverse. Keep prior IDs and mark superseded choices.
+- Use an existing glossary for domain terms. Create `docs/GLOSSARY.md` only on explicit request.
+- For an optional investigation, capture the question and acceptance and rejection criteria in `docs/experiment/<idea>/SPEC.md`. Add a sibling `TICKETS.md` only when independently verifiable slices and their dependencies help.
+- After explicit acceptance, record the outcome in the decision log. Retire only that experiment after preserving evidence, resolving open work and checking references.
 ```
 
 ### Directory-level: `webapp/UI/AGENTS.md`

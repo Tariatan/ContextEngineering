@@ -17,9 +17,7 @@ HOW TO USE:
 
 ## Core Principles & Safety Boundaries <!-- RECOMMENDED: this is where prohibitions belong, what the agent MUST NOT do; omit only if this repo has none to state. -->
 
-## Architecture & Design Patterns <!-- REQUIRED if you need to specify the links below for root-level files; OPTIONAL for directory-level files that already extend the root via the blockquote above, or if there's nothing to state. -->
-- Architectural decisions and development practices: see [architecture docs](docs/architecture/index.md).
-- Coding guidelines and design decision records: see [coding guidelines](docs/coding-guidelines.md).
+## Architecture & Design Patterns <!-- OPTIONAL: include only project-specific constraints. -->
 
 ## Coding & Error Handling Standards <!-- OPTIONAL: mandatory exception classes, logging wrappers, serialization rules; omit if this repo has none to state. -->
 
@@ -27,6 +25,10 @@ HOW TO USE:
 
 ## Testing & Quality Gates <!-- OPTIONAL: coverage thresholds, fixture base classes, the commands to run before submitting a pull request; omit if none apply. -->
 
-## Context & Memory References <!-- REQUIRED if you need to specify the links below for root-level files; OPTIONAL for directory-level files that already extend the root via the blockquote above, or if there's nothing to state. -->
-- Active decisions & trade-off history: see [.agents/memory.md](.agents/memory.md).
-- Shared skills: see [.agents/skills/](.agents/skills/).
+<!-- REQUIRED at the root. Omit in directory files that inherit the root. Adapt paths and name available skills only. -->
+## Project Documentation
+- Use `README.md` for setup and usage. Record notable changes in `CHANGELOG.md` and protect agreed behavior with tests.
+- Read relevant [design decisions](docs/DECISIONS.md) before changing established behavior. Offer to record a confirmed trade-off when it is surprising and costly to reverse. Keep prior IDs and mark superseded choices.
+- Use an existing glossary for domain terms. Create `docs/GLOSSARY.md` only on explicit request.
+- For an optional investigation, capture the question and acceptance and rejection criteria in `docs/experiment/<idea>/SPEC.md`. Add a sibling `TICKETS.md` only when independently verifiable slices and their dependencies help.
+- After explicit acceptance, record the outcome in the decision log. Retire only that experiment after preserving evidence, resolving open work and checking references.

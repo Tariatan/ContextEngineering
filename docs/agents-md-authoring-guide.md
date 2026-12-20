@@ -96,6 +96,7 @@ When authoring an `AGENTS.md` file, adhere strictly to the following constraints
   5. **Testing & Quality Gates**
       > Defines unit testing requirements, coverage thresholds, and test runner commands to execute before submitting code.
   6. **Project Documentation**
+      > Choose the changelog model by deliverable. For maintained content, use the template’s single root CalVer changelog even when supporting assets or scripts are present. For software, use root changelogs per non-test project. Keep existing explicit versioning conventions.
       > Require `docs/DECISIONS.md` at the root of the documentation tree. Start with `# Design Decisions` if there are no confirmed choices. Describe optional glossary and experiment paths without creating them.
 - **Rationale:** To maximize LLM attention efficiency and maintain consistency across repositories.
 - **Guideline:** Include only the relevant sections with instructions that are not already covered by existing documentation. None of them are mandatory, but whichever you include, keep them in this order. Copy [agents-template.md](templates/agents-template.md) as the starting point: it already encodes this ordering.
@@ -245,7 +246,7 @@ webapp/
 - Commit messages format: use [Conventional Commits Specification](https://www.conventionalcommits.org/en/v1.0.0/#specification).
 
 ## Project Documentation
-- Use `README.md` for setup and usage. Protect agreed behavior with tests. Keep all changelogs in the repository root. Record notable changes in each affected non-test project’s own file. Default to `CHANGELOG.md` for the primary project and `CHANGELOG_<PROJECT>.md` for others.
+- Use `README.md` for setup and usage. Protect agreed behavior with tests. Keep all changelogs in the repository root. Record notable changes in each affected non-test project’s own file. Count all non-test projects in the repository. For one, use `CHANGELOG.md`. For two or more, use `CHANGELOG_<PROJECT>.md` for every project, including the main application.
 - Read relevant [design decisions](docs/DECISIONS.md) before changing established behavior. Verify that the original constraint still applies. Flag expired constraints for reconsideration. Offer to record confirmed trade-offs that are surprising and costly to reverse. Preserve IDs and mark confirmed reversals.
 - Use an existing glossary for domain terms. Create `docs/GLOSSARY.md` only on explicit request.
 - For an optional investigation, capture the question and acceptance and rejection criteria in `docs/experiment/<idea>/SPEC.md`. Add a sibling `TICKETS.md` only when independently verifiable slices and their dependencies help.

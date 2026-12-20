@@ -1,5 +1,17 @@
 # Changelog
 
+## [2026.12.20.8]
+
+### Changed
+
+- Harness Generator and `check-changelog-versioning` now reserve `CHANGELOG.md` for software repositories with one non-test project. With multiple projects, each gets a named root changelog, including the main application.
+
+## [2026.12.20.7]
+
+### Added
+
+- Harness Generator now defaults to one root CalVer changelog for content repositories and includes daily revision rules in generated `AGENTS.md` files. Software projects retain their existing changelog workflow.
+
 ## [2026.12.20.6]
 
 ### Changed

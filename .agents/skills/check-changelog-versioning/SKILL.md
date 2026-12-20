@@ -2,7 +2,7 @@
 name: check-changelog-versioning
 description: Deterministic file-diff check that a change includes a changelog entry (Keep a Changelog format) and a correct Semantic Versioning bump. Language-agnostic - run for every review.
 metadata:
-  version: 2.0.0
+  version: 2.1.0
   status: active
   last-reviewed: 2026-12-20
   owner: ContextEngineering maintainers
@@ -30,7 +30,7 @@ Run Steps 1 to 4 in order, then Reporting. Steps 1 to 3 (changelog) and Step 4 (
 
 ### Step 1 - Did each affected project update its root changelog?
 
-- Map affected non-test projects to their distinct repository-root changelogs using AGENTS.md and existing ownership. Accept established root names. Typical names are `CHANGELOG.md` and `CHANGELOG_CORE.md`. Flag nested paths. A test project needs no changelog. Run the remaining checks separately for each affected non-test project.
+- Count all non-test projects in the repository. For one, use `CHANGELOG.md`. For two or more, use `CHANGELOG_<PROJECT>.md` for every project, including the main application. Flag nested paths and naming mismatches. For example, Ariadna and Ariadna.Storage use `CHANGELOG_ARIADNA.md` and `CHANGELOG_STORAGE.md`. Resolve ownership from AGENTS.md and project manifests. Check entries and versions separately for each affected non-test project only.
 - Not present → missing changelog entry. Flag it, but still continue with Step 4 (version bump) independently - the two failures are reported separately.
 - If the repository has no changelog file at all and no history of maintaining one, this check does not apply - say nothing.
 

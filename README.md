@@ -8,7 +8,7 @@ This repository is standalone: its agents and skills reference only each other a
 
 - **[Reviewer](.agents/reviewer/reviewer.agent.md)** — senior-engineer code review for pull requests, local diffs, or uncommitted changes. Language-agnostic, with dedicated skills for C# and Rust.
 - **[Class Optimizer](.agents/class-optimizer/class-optimizer.agent.md)** — optimizes a single class for Single Responsibility adherence, efficiency, and dead/redundant code, and applies the fixes directly (unlike Reviewer, which only reports).
-- **[Harness Generator](.agents/harness-generator/harness-generator.agent.md)** - drafts or refreshes `AGENTS.md` and the required `docs/DECISIONS.md` from local evidence and creates missing changelogs in the repository root, one per non-test project. Glossaries and experiments are optional. Applies approved edits only.
+- **[Harness Generator](.agents/harness-generator/harness-generator.agent.md)** - drafts or refreshes `AGENTS.md` and the required `docs/DECISIONS.md` from local evidence and creates missing root changelogs. Content repositories default to one CalVer changelog. Software repositories use `CHANGELOG.md` for one non-test project or `CHANGELOG_<PROJECT>.md` for each of several. Glossaries and experiments are optional. Applies approved edits only.
 
 ## Skills
 

@@ -2,9 +2,11 @@
 name: check-changelog-versioning
 description: Deterministic file-diff check that a change includes a changelog entry (Keep a Changelog format) and a correct Semantic Versioning bump. Language-agnostic - run for every review.
 metadata:
-  version: 1.0.0
+  version: 2.0.0
   status: active
-  last-reviewed: 2026-10-22
+  last-reviewed: 2026-12-20
+  owner: ContextEngineering maintainers
+  source-repository: https://github.com/Tariatan/ContextEngineering
   risk: low
 ---
 
@@ -20,21 +22,21 @@ If the project visibly uses a different changelog format or versioning scheme (e
 
 - Use for: every review, regardless of language, to verify a changelog entry and a SemVer bump in a diff.
 - Not for: projects that visibly use another changelog or versioning scheme (follow that scheme); repositories with no changelog history.
-- Prerequisites: the changed-file list, plus `CHANGELOG.md` and the version file at the source and base revisions.
+- Prerequisites: the changed-file list, plus each affected project’s root changelog and the version file at the source and base revisions.
 
 ## Instructions
 
 Run Steps 1 to 4 in order, then Reporting. Steps 1 to 3 (changelog) and Step 4 (version bump) fail independently. Expected: a pass or a named failure per step.
 
-### Step 1 - Was CHANGELOG.md touched?
+### Step 1 - Did each affected project update its root changelog?
 
-- Check the diff's changed-files list for `CHANGELOG.md` (or `CHANGES.md`/`HISTORY.md`, whichever the repo already uses).
+- Map affected non-test projects to their distinct repository-root changelogs using AGENTS.md and existing ownership. Accept established root names. Typical names are `CHANGELOG.md` and `CHANGELOG_CORE.md`. Flag nested paths. A test project needs no changelog. Run the remaining checks separately for each affected non-test project.
 - Not present → missing changelog entry. Flag it, but still continue with Step 4 (version bump) independently - the two failures are reported separately.
 - If the repository has no changelog file at all and no history of maintaining one, this check does not apply - say nothing.
 
-### Step 2 - Compare source vs target CHANGELOG.md
+### Step 2 - Compare the mapped changelog
 
-- Fetch `CHANGELOG.md` at both the source and target/base revision.
+- Fetch the same mapped root file at both the source and target/base revision.
 - Extract the first `##` heading (or the contents of an `## [Unreleased]` section) from each. If they're identical, the top of the file wasn't actually updated (e.g. only older entries changed) → flag as missing.
 
 ### Step 3 - Validate the new entry

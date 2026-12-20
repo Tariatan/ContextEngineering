@@ -2,9 +2,11 @@
 name: improve-codebase-architecture
 description: Scans a codebase for deepening opportunities (shallow modules worth turning into deep ones), presents them as a visual HTML report, then runs a grilling session on the candidate the user picks. Use when the user says "/improve-codebase-architecture", "find refactoring opportunities", "where is this codebase shallow", "make this codebase easier for agents to navigate". Do not use for designing a module you already chose (use codebase-design) or for reviewing a change (use check-code-quality).
 metadata:
-  version: 1.0.0
+  version: 2.0.0
   status: active
-  last-reviewed: 2026-10-26
+  last-reviewed: 2026-12-20
+  owner: ContextEngineering maintainers
+  source-repository: https://github.com/Tariatan/ContextEngineering
   risk: low
   adapted-from: https://github.com/mattpocock/skills (skills/engineering/improve-codebase-architecture, MIT, Copyright (c) 2026 Matt Pocock)
 ---
@@ -16,7 +18,7 @@ Surface architectural friction and propose **deepening opportunities**: refactor
 This command is _informed_ by the project's domain model and built on a shared design vocabulary:
 
 - Call the Skill tool with "codebase-design" for the architecture vocabulary (**module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**) and its principles (the deletion test, "the interface is the test surface", "one adapter = hypothetical seam, two = real"). Use these terms exactly in every suggestion, and don't drift into "component," "service," "API," or "boundary."
-- The domain language in `GLOSSARY.md` gives names to good seams; ADRs in `docs/adr/` record decisions this command should not re-litigate.
+- The domain language in `GLOSSARY.md` gives names to good seams; entries in `docs/DECISIONS.md` record decisions this command should not re-litigate.
 
 ## Critical
 
@@ -27,11 +29,11 @@ This command is _informed_ by the project's domain model and built on a shared d
 
 - Use for: finding deepening candidates across a codebase or a named area, then exploring one by interview.
 - Not for: designing one module you already chose (use codebase-design); reviewing a change (use check-code-quality).
-- Prerequisites: the `codebase-design`, `grilling` and `domain-modeling` skills installed in the same skills folder; verify each appears in the skill list. If one is absent, stop and tell the user.
+- Prerequisites: the `codebase-design`, `grilling`, `domain-modeling` and `record-decision` skills installed in the same skills folder; verify each appears in the skill list. If one is absent, stop and tell the user.
 
 ## Instructions
 
-1. **EXPLORE**: Scope the scan, read `GLOSSARY.md` and the ADRs in the area, then spawn a sub-agent to walk the codebase, as in Explore. Expected: friction points listed, each tested with the deletion test.
+1. **EXPLORE**: Scope the scan, read `GLOSSARY.md` and relevant decisions if present, then spawn a sub-agent to walk the codebase, as in Explore. Expected: friction points listed, each tested with the deletion test.
 2. **REPORT**: Read `references/html-report.md`, then write and open the report as in Present candidates. Expected: `<tmpdir>/architecture-review-<timestamp>.html` with one card per candidate and a Top recommendation, its absolute path given to the user, and the question "Which of these would you like to explore?".
 3. **GRILL**: When the user picks a candidate, run the Grilling loop. Expected: constraints, dependencies, the deepened module's shape, the seam and surviving tests settled, with the domain model current.
 
@@ -42,7 +44,7 @@ This command is _informed_ by the project's domain model and built on a shared d
 - If the user named a direction (a module, a subsystem, a pain point), take it, and skip the inference below.
 - Otherwise, walk back a good stretch of the commit history (`git log --oneline`) to find the codebase's hot spots, the files and areas that keep coming up, and let those paths pull your attention first. If the changes are scattered with no clear hot spot, widen the net.
 
-Read the project's domain glossary (`GLOSSARY.md`) and any ADRs in the area you're touching first.
+Read the project's domain glossary (`GLOSSARY.md`) and relevant entries in `docs/DECISIONS.md` when present.
 
 Then spawn a sub-agent to walk the codebase. Explore organically and note where you experience friction:
 
@@ -64,15 +66,14 @@ For each candidate, render a card with: **Files** involved; **Problem** (why the
 
 **Use GLOSSARY.md vocabulary for the domain, and the `codebase-design` vocabulary for the architecture.** If `GLOSSARY.md` defines "Order," talk about "the Order intake module."
 
-**ADR conflicts**: if a candidate contradicts an existing ADR, surface it only when the friction is real enough to warrant revisiting the ADR, and mark it in the card (e.g. a warning callout: _"contradicts ADR-0007, but worth reopening because…"_).
+**Decision conflicts**: if a candidate contradicts an existing decision, surface it only when the friction is real enough to warrant revisiting the decision, and mark it in the card (e.g. a warning callout: _"contradicts D007, but worth reopening because…"_).
 
 ## Grilling loop
 
 Once the user picks a candidate, call the Skill tool with "grilling" to walk the decision tree with them: constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
 
-Side effects happen inline as decisions crystallize; call the Skill tool with "domain-modeling" to keep the domain model current as you go:
+During the interview, use these skills as needed.
 
-- **Naming a deepened module after a concept not in `GLOSSARY.md`?** Add the term to `GLOSSARY.md`. Create the file lazily if it doesn't exist.
-- **Sharpening a fuzzy term during the conversation?** Update `GLOSSARY.md` right there.
-- **User rejects the candidate with a load-bearing reason?** Offer an ADR, framed as: _"Want me to record this as an ADR so future architecture reviews don't re-suggest it?"_ Only offer when a future explorer would need the reason to avoid re-suggesting the same thing; skip ephemeral reasons ("not worth it right now") and self-evident ones.
+- Load `domain-modeling` to clarify terms and respect the project’s glossary preference.
+- Load `record-decision` when accepting or rejecting a candidate for a lasting reason.
 - **Want to explore alternative interfaces for the deepened module?** Call the Skill tool with "codebase-design" and use its design-it-twice parallel sub-agent pattern.

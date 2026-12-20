@@ -27,9 +27,13 @@ Skills refine an agent's behavior for a specific language or concern. They are r
 - `.agents/skills/grill-me/SKILL.md` - named entry point that starts a `grilling` session; requires `grilling` installed beside it; adapted from the same upstream.
 - `.agents/skills/teach/SKILL.md` - multi-session teaching in the current directory as a stateful workspace (mission, lessons, reference sheets, learning records), with pedagogy, record keeping and the four file formats in its `references/`; adapted from the same MIT-licensed upstream.
 - `.agents/skills/codebase-design/SKILL.md` - deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) and principles, with testability, deepening and design-it-twice procedures in its `references/`; adapted from the same MIT-licensed upstream. Overlaps `check-code-quality` on design complexity and defers to it for reviews.
-- `.agents/skills/domain-modeling/SKILL.md` - actively builds a project's domain model: challenges terms, stress-tests with scenarios, keeps `GLOSSARY.md` and ADRs current; file layout and the glossary and ADR formats in its `references/`; adapted from the same MIT-licensed upstream, and used by `codebase-design` for its `GLOSSARY.md` pointer.
+- `.agents/skills/domain-modeling/SKILL.md` - Clarifies domain language and maintains a glossary only where enabled. Adapted from mattpocock/skills (MIT).
+- `.agents/skills/grill-with-docs/SKILL.md` - Combines grilling, domain-modeling and record-decision in a design interview. Adapted from mattpocock/skills (MIT).
+- `.agents/skills/to-spec/SKILL.md` - Writes a provisional local specification in `docs/experiment/<idea>/SPEC.md`. Adapted from mattpocock/skills (MIT).
+- `.agents/skills/to-tickets/SKILL.md` - Plans vertical slices in one local TICKETS.md beside the experiment spec. Adapted from mattpocock/skills (MIT).
+- `.agents/skills/record-decision/SKILL.md` - Records confirmed choices and retires accepted local experiments after preserving their conclusions.
 - `.agents/skills/retro/SKILL.md` - retrospective on a coding session that proposes environment improvements (navigation pointers, automated checks, coding standards, steering files, tooling, information access) and edits nothing until the user picks; requires `writing-for-agents`; adapted from the same MIT-licensed upstream.
-- `.agents/skills/improve-codebase-architecture/SKILL.md` - scans a codebase for deepening opportunities, presents them as an HTML report in the OS temp directory (spec in its `references/`), then grills the chosen candidate; requires `codebase-design`, `grilling` and `domain-modeling`; adapted from the same MIT-licensed upstream.
+- `.agents/skills/improve-codebase-architecture/SKILL.md` - scans a codebase for deepening opportunities, presents them as an HTML report in the OS temp directory (spec in its `references/`), then grills the chosen candidate; requires `codebase-design`, `grilling`, `domain-modeling` and `record-decision`; adapted from the same MIT-licensed upstream.
 - `.agents/skills/review-csharp/SKILL.md` — C# / .NET review guidelines.
 - `.agents/skills/review-rust/SKILL.md` — Rust review guidelines.
 

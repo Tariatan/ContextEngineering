@@ -4,7 +4,7 @@ description: "Bootstrap or refresh a local software repository's AGENTS.md, docs
 tools: Read, Grep, Glob, Edit, Write, Bash
 argument-hint: "Path to the local repository root"
 metadata:
-  version: 2.2.0
+  version: 2.3.0
   status: active
   owner: ContextEngineering maintainers
   last-reviewed: "2026-12-20"
@@ -54,7 +54,7 @@ Use the library's `docs/templates/agents-template.md` when available. Keep the r
 Include these responsibilities in every root draft. Keep the instructions usable even when skills are absent. Mention installed skills by name only where relevant.
 
 - Root `README.md` owns setup and usage. Flag a missing README. Tests protect agreed behavior. Record notable changes in each affected non-test project’s changelog. State that all changelogs live in the repository root and list the project-to-filename mapping. Follow `check-changelog-versioning` for entry categories and release version checks when available.
-- Read relevant entries in the required `docs/DECISIONS.md` before changing established behavior or architecture. When a choice is costly to reverse, surprising and resolves a real trade-off, offer to record the confirmed reason while it is fresh. Use `record-decision` for accepted choices and reversals.
+- Read relevant entries in the required `docs/DECISIONS.md` before changing established behavior or architecture. Verify that the original constraint still applies. Flag expired constraints for reconsideration. Use `record-decision` for confirmed trade-offs that are surprising and costly to reverse.
 - Use `grill-with-docs` for a requested design interview and `domain-modeling` for ambiguous terms. Respect existing glossary locations. Create `docs/GLOSSARY.md` only on explicit opt-in. Keep definitions free of implementation details.
 - For optional investigations, `to-spec` captures a provisional question, success and rejection criteria in `docs/experiment/<idea>/SPEC.md`. Only when useful, `to-tickets` adds independently verifiable vertical slices and dependencies in one sibling `TICKETS.md`. Ordinary changes need neither. Keep planning local.
 - Passing checks alone cannot promote a proposal. On explicit acceptance, preserve the outcome through `record-decision` and retire only the reviewed experiment after checking evidence, open work and references. Leave unresolved work intact.
@@ -63,7 +63,8 @@ Include these responsibilities in every root draft. Keep the instructions usable
 ## 4. Draft docs/DECISIONS.md
 
 - Always include this file in the harness. If it is absent and no decision is confirmed, propose exactly `# Design Decisions` as its initial content. Leave optional files and directories absent until needed.
-- Use `record-decision` when available for the format and eligibility rules. Draft only choices supported by explicit evidence of the decision and its reason. Present inferred rationale and possible reversals separately for confirmation. Never infer acceptance from implemented code alone.
+- Use `record-decision` when available to assess each candidate against current constraints and format confirmed choices.
+- Compare the original reason with later releases, migrations and current requirements. Draft only choices with a confirmed, still-applicable reason. Report expired constraints for reconsideration, ask the owner about unknown rationale and flag behavior that contradicts confirmed intent as a potential defect. Show the evidence for each finding even if no files change. Leave existing records intact pending a confirmed reversal.
 - Preserve existing IDs, wording and superseded entries. Reuse equivalent records. For new records continue after the highest ID, beginning with `## D001. Short title`. Explain the choice, constraint and consequence in one or two short paragraphs. For a confirmed reversal, append its replacement and mark the earlier entry as superseded by the new ID.
 - Expected result: a self-contained log with stable IDs and no dependency on a deleted experiment. A second run with unchanged evidence produces no churn.
 

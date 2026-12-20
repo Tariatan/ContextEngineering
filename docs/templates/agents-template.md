@@ -28,7 +28,7 @@ HOW TO USE:
 <!-- REQUIRED at the root. Omit in directory files that inherit the root. Adapt paths and name available skills only. -->
 ## Project Documentation
 - Use `README.md` for setup and usage. Protect agreed behavior with tests. Keep all changelogs in the repository root. Record notable changes in each affected non-test project’s own file. Default to `CHANGELOG.md` for the primary project and `CHANGELOG_<PROJECT>.md` for others.
-- Read relevant [design decisions](docs/DECISIONS.md) before changing established behavior. Offer to record a confirmed trade-off when it is surprising and costly to reverse. Keep prior IDs and mark superseded choices.
+- Read relevant [design decisions](docs/DECISIONS.md) before changing established behavior. Verify that the original constraint still applies. Flag expired constraints for reconsideration. Offer to record confirmed trade-offs that are surprising and costly to reverse. Preserve IDs and mark confirmed reversals.
 - Use an existing glossary for domain terms. Create `docs/GLOSSARY.md` only on explicit request.
 - For an optional investigation, capture the question and acceptance and rejection criteria in `docs/experiment/<idea>/SPEC.md`. Add a sibling `TICKETS.md` only when independently verifiable slices and their dependencies help.
 - After explicit acceptance, record the outcome in the decision log. Retire only that experiment after preserving evidence, resolving open work and checking references.

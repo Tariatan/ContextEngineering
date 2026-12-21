@@ -27,10 +27,12 @@ HOW TO USE:
 
 <!-- REQUIRED at the root. Omit in directory files that inherit the root. Adapt paths and name available skills only. -->
 ## Project Documentation
-<!-- Choose the applicable versioning rule. Preserve explicit repository conventions. -->
+<!-- Select the matching project rules below. Preserve explicit repository conventions. -->
 - Content repositories use one root `CHANGELOG.md`. The latest `## [YYYY.MM.DD.N]` heading defines the version. Use the local completion date and increment the highest daily counter, starting at 1. Group related edits into one revision per meaningful completed change. Skip cosmetic edits. Use Keep a Changelog categories, newest first, without Unreleased.
 - Software repositories use `README.md` for setup and usage. Protect agreed behavior with tests. Keep all changelogs in the repository root. Record notable changes in each affected non-test project’s own file. Count all non-test projects in the repository. For one, use `CHANGELOG.md`. For two or more, use `CHANGELOG_<PROJECT>.md` for every project, including the main application.
-- Read relevant [design decisions](docs/DECISIONS.md) before changing established behavior. Verify that the original constraint still applies. Flag expired constraints for reconsideration. Offer to record confirmed trade-offs that are surprising and costly to reverse. Preserve IDs and mark confirmed reversals.
+- Read relevant [decisions](docs/DECISIONS.md) before changing established practices. Check the original constraints. Preserve earlier reasoning and IDs.
+- For software, capture confirmed trade-offs that are surprising and costly to reverse.
+- For personal and knowledge projects, identify authoritative records and who may edit them. Date significant choices, explain the trade-off and record reconsideration conditions. Retire a choice with its reason when circumstances change.
 - Use an existing glossary for domain terms. Create `docs/GLOSSARY.md` only on explicit request.
 - For an optional investigation, capture the question and acceptance and rejection criteria in `docs/experiment/<idea>/SPEC.md`. Add a sibling `TICKETS.md` only when independently verifiable slices and their dependencies help.
-- After explicit acceptance, record the outcome in the decision log. Retire only that experiment after preserving evidence, resolving open work and checking references.
+- Preserve confirmed outcomes in the appropriate record. A trial may end without a new decision. Retire only that experiment after preserving evidence, resolving open work and checking references.

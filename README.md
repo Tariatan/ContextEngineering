@@ -8,12 +8,14 @@ This repository is standalone: its agents and skills reference only each other a
 
 - **[Reviewer](.agents/reviewer/reviewer.agent.md)** — senior-engineer code review for pull requests, local diffs, or uncommitted changes. Language-agnostic, with dedicated skills for C# and Rust.
 - **[Class Optimizer](.agents/class-optimizer/class-optimizer.agent.md)** — optimizes a single class for Single Responsibility adherence, efficiency, and dead/redundant code, and applies the fixes directly (unlike Reviewer, which only reports).
-- **[Harness Generator](.agents/harness-generator/harness-generator.agent.md)** - drafts or refreshes `AGENTS.md` and the required `docs/DECISIONS.md` from local evidence and creates missing root changelogs. Content repositories default to one CalVer changelog. Software repositories use `CHANGELOG.md` for one non-test project or `CHANGELOG_<PROJECT>.md` for each of several. Glossaries and experiments are optional. Applies approved edits only.
+- **[Harness Generator](.agents/harness-generator/harness-generator.agent.md)** - assesses the repository, selects `software-harness` or `codeless-harness` and coordinates drafting, approval and verification. Install both skills with the agent for automatic selection.
 
 ## Skills
 
 Skills refine an agent's behavior for a specific language or concern. They are referenced by agents.
 
+- `.agents/skills/software-harness/SKILL.md` - project boundaries, release conventions, verification and architectural trade-offs for software.
+- `.agents/skills/codeless-harness/SKILL.md` - record ownership, strategy decisions, trials and calendar versions for personal and knowledge workspaces.
 - `.agents/skills/check-logging/SKILL.md` — language-agnostic structured-logging review checklist.
 - `.agents/skills/check-changelog-versioning/SKILL.md` — deterministic changelog (Keep a Changelog) and SemVer version-bump check.
 - `.agents/skills/check-srp/SKILL.md` — Single Responsibility, efficiency, and dead-code checklist for a class; referenced by both Reviewer (report) and Class Optimizer (fix).

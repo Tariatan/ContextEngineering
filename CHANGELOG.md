@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.21.1]
+
+### Changed
+
+- Harness Generator now selects `software-harness` or `codeless-harness` by deliverable. Both share one review and approval process. The codeless workflow preserves evidence, supports dated strategy changes and allows trials to end without a decision.
+
 ## [2026.12.20.8]
 
 ### Changed

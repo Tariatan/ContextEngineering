@@ -97,7 +97,7 @@ When authoring an `AGENTS.md` file, adhere strictly to the following constraints
       > Defines unit testing requirements, coverage thresholds, and test runner commands to execute before submitting code.
   6. **Project Documentation**
       > Choose the changelog model by deliverable. For maintained content, use the template’s single root CalVer changelog even when supporting assets or scripts are present. For software, use root changelogs per non-test project. Keep existing explicit versioning conventions.
-      > Require `docs/DECISIONS.md` at the root of the documentation tree. Start with `# Design Decisions` if there are no confirmed choices. Describe optional glossary and experiment paths without creating them.
+      > Require `docs/DECISIONS.md` at the root of the documentation tree. Start with the heading alone if no choices are confirmed. Use `# Design Decisions` for software or a domain title for content. For personal projects, preserve source ownership and dated evidence. Trials can end with a finding, a preference change or no conclusion. Describe optional glossary and experiment paths without creating them.
 - **Rationale:** To maximize LLM attention efficiency and maintain consistency across repositories.
 - **Guideline:** Include only the relevant sections with instructions that are not already covered by existing documentation. None of them are mandatory, but whichever you include, keep them in this order. Copy [agents-template.md](templates/agents-template.md) as the starting point: it already encodes this ordering.
 

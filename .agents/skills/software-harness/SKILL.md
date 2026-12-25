@@ -2,10 +2,10 @@
 name: software-harness
 description: "Plans repository instructions, design decisions and project changelogs for software. Use when harness-generator selects software, or for 'draft the application harness' or 'migrate the solution AGENTS.md'. Do not use for knowledge workspaces (codeless-harness) or reviewing a release diff (check-changelog-versioning)."
 metadata:
-  version: 1.0.0
+  version: 2.0.0
   status: active
   owner: ContextEngineering maintainers
-  last-reviewed: 2026-12-21
+  last-reviewed: 2026-12-25
   source-repository: https://github.com/Tariatan/ContextEngineering
   risk: low
 ---
@@ -14,7 +14,7 @@ metadata:
 
 ## Critical
 
-Return drafts and findings to `harness-generator`. The agent owns approval, writes and verification. Preserve the owner's existing rules and flag conflicting evidence.
+Return drafts only. Follow the approval and verification steps in `harness-generator`.
 
 ## Scope
 
@@ -37,8 +37,8 @@ Return drafts and findings to `harness-generator`. The agent owns approval, writ
 ```
 
 6. **Check**: Leave the section empty. Skip history reconstruction, release entries and version bumps. Check proposed paths with `git check-ignore -v --no-index` when available. Expected: only missing files proposed, with no changelog for a test project.
-7. **Document**: Draft README setup and usage pointers. Include relevant build, verification, compatibility and test rules in AGENTS.md. State the root naming rule, actual mapping and version dependencies. Follow established release practices or default to SemVer. Keep links valid until approved renames occur. Expected: actionable instructions with no routine memory or Technical Design Description maintenance.
-8. **Decide**: Use `record-decision` for consequential, surprising trade-offs that are costly to reverse. Default to `# Design Decisions`. Compare the original rationale with current requirements. Flag expired assumptions and conflicts separately. Expected: supported decisions and open questions.
+7. **Document**: Locate the maintained build and test commands in scripts, CI or README. In AGENTS.md point each workflow to the relevant source and retain safety gates. Give changelog ownership and version dependencies one home. Reference the mapping from release instructions. Follow established release practices or default to SemVer. Keep links valid until approved renames occur. Expected: actionable instructions with no routine memory or Technical Design Description maintenance.
+8. **Decide**: Use `record-decision` for consequential, surprising trade-offs that are costly to reverse. Default to `# Design Decisions`. Expected: supported decisions and open questions.
 9. **Investigate**: For optional design investigations, use `to-spec` with observable acceptance and rejection criteria. Use `to-tickets` only for independently verifiable slices. Preserve confirmed consequential outcomes through `record-decision`. Expected: proposed investigations separated from accepted architecture.
 
 ## Examples

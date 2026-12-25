@@ -1,13 +1,13 @@
 ---
 name: harness-generator
-description: "Assess a local repository and select software-harness or codeless-harness to bootstrap, refresh or migrate its AGENTS.md, README.md, decisions and changelogs. Use when asked to 'create AGENTS.md', 'refresh the repo instructions', 'migrate our project harness' or 'trim AGENTS.md'. Present local drafts for review. Do not use for a single decision (record-decision), a feature proposal (to-spec) or code review (reviewer)."
+description: "Use when asked to 'create AGENTS.md', 'refresh the repo instructions', 'migrate our project harness' or 'remove duplicated harness rules'. Assess the repository, select its harness skill and apply DRY and PROSE to proposed changes. Do not use for a single decision (record-decision), a feature proposal (to-spec) or code review (reviewer)."
 tools: Read, Grep, Glob, Edit, Write, Bash
 argument-hint: "Path to the local repository root"
 metadata:
-  version: 3.0.0
+  version: 3.1.0
   status: active
   owner: ContextEngineering maintainers
-  last-reviewed: "2026-12-21"
+  last-reviewed: "2026-12-25"
   source-repository: https://github.com/Tariatan/ContextEngineering
   risk: low
 ---
@@ -28,13 +28,23 @@ Resolve the local root and verify read access. If Git is available, check `git r
 
 ## 1. Assess the repository
 
-1. Read applicable instructions, README, existing outputs and the relevant inventory. Identify what the owner maintains, how people use it and what gets released. Inspect local workflows and release evidence. Expected: the deliverable, existing conventions, ownership and requested scope.
+1. Start with applicable instructions, README headings and the relevant inventory. Read each proposed edit target fully before drafting. Identify what the owner maintains, how people use it and what gets released. Inspect local workflows and release evidence. Expected: the deliverable, existing conventions, ownership and requested scope.
 2. Choose from the deliverable. File counts, file extensions and the presence of a manifest alone cannot decide the route. Supporting scripts or asset pipelines can serve a knowledge project. A documentation-heavy application still ships software. For mixed repositories follow the explicitly requested scope, preserve unrelated conventions and ask only if competing deliverables would change the result. Expected: one route with a short reason.
 3. For applications, libraries, tools or services delivered as software, load `software-harness`.
 4. For personal records, planning, research, design assets or maintained knowledge, load `codeless-harness`.
 5. Follow the selected skill in full. Preserve explicit project conventions and propose conflicting migrations separately. Expected: a scoped file plan, domain rules, evidence, decision candidates, experiment guidance and changelog mapping.
 
-## 2. Draft the shared structure
+## 2. Apply DRY and PROSE to the proposed harness
+
+For each live rule, fact, command or procedure, identify one authoritative source and its readers. Compare meaning across instructions, agent prompts, skills, guides and configuration. Prefer existing enforced settings and maintained records. Replace paraphrases and copied values with direct references. If sources disagree, establish authority from scope and evidence or ask the owner. Preserve dated observations and their provenance.
+
+- **Progressive Disclosure**: Keep essential constraints visible. At each reader, say when to open the source and what to look for. Use a descriptive repository-relative link to the relevant section or a skill name. Avoid chains of indexes.
+- **Reduced Scope**: Work on one bounded concern at a time. Separate unrelated domains and report follow-up work outside the approved scope. Load only the evidence needed for the current check.
+- **Orchestrated Composition**: Let instructions route, agents coordinate, skills own reusable procedures and records own domain facts. Reuse the smallest existing primitive. State what each step consumes and returns.
+- **Safety Boundaries**: Make allowed tools, readable data, writable paths, approval points and observable checks explicit where applicable. Require the relevant gate before a risky action. Keep the gate reachable even when optional guidance is unavailable.
+- **Explicit Hierarchy**: Trace applicable global, repository and directory rules for each affected path. Put common rules at their shared scope. A narrower rule names its scope and permitted exception. Link to the parent where inheritance needs an explicit instruction. Flag unauthorized conflicts.
+
+## 3. Draft the shared structure
 
 - Use the relevant parts of `docs/templates/agents-template.md` when available. Keep root instructions within 50 lines including blanks. Lead with safety and ownership, then concrete actions and checks. Preserve verified local constraints. Omit unused sections and name available skills only when relevant.
 - Preserve the existing README spelling and useful content. Add missing navigation without duplicating managed records. Consult relevant local history with `git log --oneline -- <path>` and `git show` when needed. Check proposed paths with `git check-ignore -v --no-index` when available.
@@ -43,8 +53,8 @@ Resolve the local root and verify read access. If Git is available, check `git r
 - Use `grill-with-docs` for requested interviews and `domain-modeling` for ambiguous terms when available. Respect existing glossary locations. Create `docs/GLOSSARY.md` only on explicit opt-in.
 - Keep investigations optional and provisional. Use `docs/experiment/<idea>/SPEC.md` and add sibling `TICKETS.md` only for useful independent slices. Follow the selected skill's outcome rules. Retire only approved experiments after preserving evidence, resolving open work and updating links.
 
-## 3. Review and apply
+## 4. Review and apply
 
-1. Verify paths, commands, links, applicable skill names, line count, changelog mapping and decision IDs. Show absent optional paths as conventions. Check affected readers and ensure historical evidence remains distinguishable from current rules.
-2. Present the selected route and evidence, proposed changes, ignored paths, questionable assumptions and unresolved items. Show any migration destinations and losses. If unchanged, report the findings and stop. Otherwise obtain approval for the drafts.
+1. Test a likely future change. If editing one policy would require synchronizing multiple live copies, consolidate it. Trace a routine task and a risky or scoped task from their entry points. Verify each reaches its authoritative source and required gates without loading unrelated material. Check relative paths from each reader, anchors, cycles, available skill names, commands, line counts, changelog mapping and decision IDs. Show absent optional paths as conventions. Check affected readers and ensure historical evidence remains distinguishable from current rules.
+2. Present the selected route and evidence, proposed changes, ignored paths, questionable assumptions and unresolved items. For each duplicate, show the retained source and affected readers in the review. Report unresolved conflicts, migration destinations and losses. Keep this audit in the review only. If unchanged, report the findings and stop. Otherwise obtain approval for the drafts.
 3. Recheck the baseline before writing. Reconcile intervening edits or changed revision numbers. Apply only approved changes. Read outputs back, check links and compare preserved records with their sources. Inspect diff and status including new files where possible. Report verified changes and outstanding questions. A repeated run with the same evidence should propose no changes.

@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.25.1]
+
+### Changed
+
+- Harness Generator now applies DRY and the five PROSE principles to both project types. It traces task paths, identifies duplicate instructions and checks that changing a policy requires editing one authoritative source.
+
 ## [2026.12.21.1]
 
 ### Changed

@@ -30,7 +30,7 @@ Companion files:
 - **Canonical Portability:** `AGENTS.md` is the single most portable instruction format available. It is natively read by **GitHub Copilot, Cursor, Codex and Claude Code**.
 - **It is always-on, unlike a skill.** There is no triggering logic and no relevance check. Every line is paid for on every request touching that scope, whether or not it's relevant to the current task. That is exactly why §3's line budget is not a suggestion.
 - **Agents are stateless between sessions.** Without a committed `AGENTS.md`, an agent defaults to generic training data, which reliably produces hallucinated interfaces, broken error handling, and convention violations.
-- **Specificity:** Agents automatically read the nearest `AGENTS.md` file in the directory tree, which completely replaces a parent's rules by default. Add an actionable instruction telling the agent to read the parent first if you want it to inherit instead (see §4.3). Explicit user chat prompts override everything.
+- **Specificity:** Follow the [instruction hierarchy](#explicit-hierarchy) for the paths in scope.
 
 Read more at https://agents.md/.
 
@@ -88,7 +88,7 @@ When authoring an `AGENTS.md` file, adhere strictly to the following constraints
   1. **Core Principles & Safety Boundaries**
       > Top Priority! Safety rules and hard prohibitions (Do NOT...) must be parsed before the agent writes any code. Prohibitions must lead, not sit buried below lower-priority sections an agent on a tight context budget may never reach.
   2. **Architecture & Design Patterns**
-      > Establishes high-level design guidelines and lazy-loading pointers (e.g. `docs/architecture/index.md`) before implementation details. Only the root `AGENTS.md` needs these links (see §4.3). A directory-level file only needs its own copy if it doesn't explicitly instruct the agent to read the root first.
+      > Link to design constraints where they apply. Use [explicit hierarchy](#explicit-hierarchy) to inherit broader rules.
   3. **Coding & Error Handling Standards**
       > Defines concrete code-level standards: serialization, DTO immutability, exception wrappers, and structured logging.
   4. **Development & Workflow Conventions**
@@ -96,8 +96,7 @@ When authoring an `AGENTS.md` file, adhere strictly to the following constraints
   5. **Testing & Quality Gates**
       > Defines unit testing requirements, coverage thresholds, and test runner commands to execute before submitting code.
   6. **Project Documentation**
-      > Choose the changelog model by deliverable. For maintained content, use the template’s single root CalVer changelog even when supporting assets or scripts are present. For software, use root changelogs per non-test project. Keep existing explicit versioning conventions.
-      > Require `docs/DECISIONS.md` at the root of the documentation tree. Start with the heading alone if no choices are confirmed. Use `# Design Decisions` for software or a domain title for content. For personal projects, preserve source ownership and dated evidence. Trials can end with a finding, a preference change or no conclusion. Describe optional glossary and experiment paths without creating them.
+      > Use the selected `software-harness` or `codeless-harness` skill for project-specific records and versioning. Link each task to the source that governs it.
 - **Rationale:** To maximize LLM attention efficiency and maintain consistency across repositories.
 - **Guideline:** Include only the relevant sections with instructions that are not already covered by existing documentation. None of them are mandatory, but whichever you include, keep them in this order. Copy [agents-template.md](templates/agents-template.md) as the starting point: it already encodes this ordering.
 
@@ -127,7 +126,7 @@ Every rule needs an observable condition or a concrete prohibition. Be precise a
 
 ### Progressive disclosure (lazy-loading)
 
-Point to a document only when a specific task needs it. State when to consult it and avoid copying the contents.
+Use a direct link with a trigger and a specific task. For example, if a profile holds a compensation threshold, the screening agent reads that field when scoring a vacancy. The decision log explains why the threshold exists. Changing the number requires one edit.
 
 ```markdown
 <!-- BAD -->
@@ -143,7 +142,7 @@ Point to a document only when a specific task needs it. State when to consult it
 
 ### Explicit hierarchy
 
-`AGENTS.md` files do not merge automatically, and a link to a parent file is not guaranteed to be followed: tools only auto-load the nearest file, so anything else is read only if the agent chooses to open it. A directory-level `AGENTS.md` therefore completely replaces its nearest parent for any edits made within that folder, unless it gives the agent an explicit, actionable instruction to read that parent first. Phrase it as an action per §4.1 "Be literal," not a description:
+Tools differ in how they load parent instructions. Check the target tool’s behavior. Where inheritance is uncertain, direct the reader to the applicable parent before local work. Resolve the relative path from the child file.
 
 ```markdown
 <!-- BAD: a description, not an instruction. The agent is never told to do anything -->
@@ -164,13 +163,11 @@ The tree below is therefore the intended precedence *when every level is authore
 
 ## 5. Tool bridging strategy (multi-tool compatibility)
 
-To prevent duplication and context drift across different AI coding assistants, write the canonical instruction content **once** in root `AGENTS.md` and use thin bridging files.
+To prevent duplication and context drift across different AI coding assistants, point each tool to the authoritative instructions for its scope. Use thin bridging files.
 
 ### Claude Code
 
-**No bridging needed.**
-
-When no `CLAUDE.md` exists, Claude Code falls back to reading the root `AGENTS.md` natively. Only add a `CLAUDE.md` if you need Claude-specific content beyond what `AGENTS.md` covers. In that case, add the directive `@AGENTS.md` at its top so the root instructions are still imported instead of being silently shadowed.
+Check which instructions the target loads. If a bridge is needed, import `@AGENTS.md` in `CLAUDE.md` and keep only Claude-specific additions there.
 
 ### GitHub Copilot
 
@@ -207,7 +204,7 @@ Verify native `AGENTS.md` support before relying on it. Support varies by tool a
 | --- | --- | --- |
 | Agent ignores a rule that's clearly in `AGENTS.md` | File exceeds the [line budget](#strict-line-budget-4050-lines-max); the rule is buried below less critical content | Cut to budget; move the rule into the first section, under the safety-boundaries heading |
 | Different AI tools behave inconsistently in the same repo | Missing or misconfigured bridge file for that tool | Re-check [§5](#5-tool-bridging-strategy-multi-tool-compatibility); confirm the tool actually reads `AGENTS.md` natively before assuming it does |
-| An agent in a sub-folder ignores a root-level rule | The directory-level `AGENTS.md` either silently replaced its nearest parent file, or only *described* inheritance | Re-read [§4.3](#explicit-hierarchy). Phrase it as "read X before doing Y," not "inherits from X"; duplicate the rule if all else fails |
+| An agent in a sub-folder ignores a root-level rule | The directory-level `AGENTS.md` either silently replaced its nearest parent file, or only *described* inheritance | Re-read [§4.3](#explicit-hierarchy). Phrase it as "read X before doing Y," not "inherits from X"; verify the parent path and test the affected entry point |
 | The same mistake recurs every few sessions despite "fixing" it each time | The generated code was corrected but the primitive never was | Apply the "Fix the Primitive" rule in [§6](#6-governance--maintenance): edit `AGENTS.md`, not just the output |
 | File has grown past 50 lines and nobody wants to trim it | Two unrelated domains sharing one file | Split per [§3.2 (single-scope discipline)](#single-scope-discipline) into directory-level files, or extract a decision framework into a skill |
 
@@ -246,11 +243,8 @@ webapp/
 - Commit messages format: use [Conventional Commits Specification](https://www.conventionalcommits.org/en/v1.0.0/#specification).
 
 ## Project Documentation
-- Use `README.md` for setup and usage. Protect agreed behavior with tests. Keep all changelogs in the repository root. Record notable changes in each affected non-test project’s own file. Count all non-test projects in the repository. For one, use `CHANGELOG.md`. For two or more, use `CHANGELOG_<PROJECT>.md` for every project, including the main application.
-- Read relevant [design decisions](docs/DECISIONS.md) before changing established behavior. Verify that the original constraint still applies. Flag expired constraints for reconsideration. Offer to record confirmed trade-offs that are surprising and costly to reverse. Preserve IDs and mark confirmed reversals.
-- Use an existing glossary for domain terms. Create `docs/GLOSSARY.md` only on explicit request.
-- For an optional investigation, capture the question and acceptance and rejection criteria in `docs/experiment/<idea>/SPEC.md`. Add a sibling `TICKETS.md` only when independently verifiable slices and their dependencies help.
-- After explicit acceptance, record the outcome in the decision log. Retire only that experiment after preserving evidence, resolving open work and checking references.
+- Before running integration tests, follow [test environment setup](README.md#integration-tests).
+- Before changing storage behavior, check [storage decisions](docs/DECISIONS.md#storage).
 ```
 
 ### Directory-level: `webapp/UI/AGENTS.md`

@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.26.1]
+
+### Changed
+
+- Global instructions now keep project deliverables in the repository and reserve Downloads for unrelated files. Cleanup preserves final deliverables and verification evidence.
+
 ## [2026.12.25.1]
 
 ### Changed

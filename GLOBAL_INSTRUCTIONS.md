@@ -34,6 +34,12 @@
 - Before implementing or modifying C# code, load `csharp-conventions`. If absent from the shared library, resolve it under `.agents/skills/` in `A:\PROJECTS\Sharpbox\`.
 - Before implementing or modifying Rust code, load `rust-conventions`. If absent from the shared library, resolve it under `.agents/skills/` in `A:\PROJECTS\Rustbox\`.
 
-## Default location for new files
+## File locations and cleanup
 
-- Save files created for the user (downloads, exports, reports, generated artifacts) to `T:\Downloads\` unless the user names another location. Files that belong in the repository being worked on stay in it.
+- An explicit destination from the user takes precedence over all defaults below.
+- Keep project files in the corresponding repository. Follow its directory conventions. If none apply, use `artifacts/` at the repository root.
+- For generated screenshots, verification evidence, reports, benchmark results and other project deliverables, use the repository's designated output directory or default to `artifacts/<task-name>/` at the repository root.
+- Keep generated artifacts out of source control unless explicitly intended for versioning. Update `.gitignore` when needed.
+- Use `T:\Downloads\` only for deliverables unrelated to a project.
+- Store disposable intermediate files in the operating system's temporary directory. At task completion, remove only the disposable files you created for that task.
+- Preserve final deliverables and verification evidence unless the user requests their removal.

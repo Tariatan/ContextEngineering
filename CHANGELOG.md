@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026.12.29.1]
+
+### Added
+
+- `explore-codebase` skill explains a repository or subsystem as a read-only interactive HTML walkthrough. It traces one representative execution flow and anchors every claim to source.
+
+### Changed
+
+- `improve-codebase-architecture` now routes requests to explain a codebase to `explore-codebase`.
+
 ## [2026.12.26.1]
 
 ### Changed

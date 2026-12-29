@@ -36,6 +36,7 @@ Skills refine an agent's behavior for a specific language or concern. They are r
 - `.agents/skills/record-decision/SKILL.md` - Records confirmed choices and retires accepted local experiments after preserving their conclusions.
 - `.agents/skills/retro/SKILL.md` - retrospective on a coding session that proposes environment improvements (navigation pointers, automated checks, coding standards, steering files, tooling, information access) and edits nothing until the user picks; requires `writing-for-agents`; adapted from the same MIT-licensed upstream.
 - `.agents/skills/improve-codebase-architecture/SKILL.md` - scans a codebase for deepening opportunities, presents them as an HTML report in the OS temp directory (spec in its `references/`), then grills the chosen candidate; requires `codebase-design`, `grilling`, `domain-modeling` and `record-decision`; adapted from the same MIT-licensed upstream.
+- `.agents/skills/explore-codebase/SKILL.md` - builds a source-grounded model of a repository or subsystem and traces one representative execution flow, then presents it as a read-only interactive HTML walkthrough in the OS temp directory (spec in its `references/`); standalone, not referenced by an agent.
 - `.agents/skills/review-csharp/SKILL.md` — C# / .NET review guidelines.
 - `.agents/skills/review-rust/SKILL.md` — Rust review guidelines.
 

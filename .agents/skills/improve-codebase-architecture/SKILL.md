@@ -1,8 +1,8 @@
 ---
 name: improve-codebase-architecture
-description: Scans a codebase for deepening opportunities (shallow modules worth turning into deep ones), presents them as a visual HTML report, then runs a grilling session on the candidate the user picks. Use when the user says "/improve-codebase-architecture", "find refactoring opportunities", "where is this codebase shallow", "make this codebase easier for agents to navigate". Do not use for designing a module you already chose (use codebase-design) or for reviewing a change (use check-code-quality).
+description: Scans a codebase for deepening opportunities (shallow modules worth turning into deep ones), presents them as a visual HTML report, then runs a grilling session on the candidate the user picks. Use when the user says "/improve-codebase-architecture", "find refactoring opportunities", "where is this codebase shallow", "make this codebase easier for agents to navigate". Do not use for designing a module you already chose (use codebase-design), for reviewing a change (use check-code-quality) or for explaining how a codebase works (use explore-codebase).
 metadata:
-  version: 2.0.0
+  version: 2.1.0
   status: active
   last-reviewed: 2026-12-20
   owner: ContextEngineering maintainers

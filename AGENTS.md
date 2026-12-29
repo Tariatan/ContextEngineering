@@ -20,7 +20,6 @@ Source library of reusable agents (`*.agent.md`) and skills (`SKILL.md`) that ot
 ## Gotchas
 
 - This repo is standalone. Agent and skill files reference only each other and `docs/`. Do not add references to agents, skills, repos or tooling outside it, and do not write stubs for such files.
-- `edit-memory-file` ships a script (`scripts/check-memory.py`). Run it as `python3 -I`, as the skill instructs.
 
 ## Verification
 

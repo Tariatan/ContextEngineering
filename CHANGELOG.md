@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.29.2]
+
+### Removed
+
+- `edit-memory-file` skill and `docs/memory-file-management-strategies.md` are retired without a deprecation window.
+
 ## [2026.12.29.1]
 
 ### Added

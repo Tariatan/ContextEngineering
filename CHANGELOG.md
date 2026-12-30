@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.30.1]
+
+### Changed
+
+- `explore-codebase` 1.1.0 renders one continuously scrollable walkthrough with living diagrams, a reader-driven behavior simulation, a configuration comparison, a clickable repository map and a closing mental model. Its HTML spec now defines the layout, visual style, interaction rules and acceptance checks.
+
 ## [2026.12.29.2]
 
 ### Removed

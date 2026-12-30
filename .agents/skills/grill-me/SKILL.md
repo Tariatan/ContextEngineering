@@ -2,10 +2,12 @@
 name: grill-me
 description: Starts a relentless interview to sharpen a plan or design by delegating to the grilling skill. Use when the user types "/grill-me" or says "grill me". Do not use for other stress-test requests or for an interview inside another skill (use grilling directly).
 metadata:
-  version: 1.0.0
+  version: 2.0.0
   status: active
-  last-reviewed: 2026-10-26
+  last-reviewed: 2026-12-30
   risk: low
+  owner: ContextEngineering maintainers
+  source-repository: https://github.com/Tariatan/ContextEngineering
   adapted-from: https://github.com/mattpocock/skills (skills/productivity/grill-me, MIT, Copyright (c) 2026 Matt Pocock)
 ---
 
@@ -21,7 +23,7 @@ Named entry point for a grilling session. The interview itself lives in the `gri
 
 ## Instructions
 
-1. **DELEGATE**: Call the Skill tool with "grilling". Expected: the first round of numbered questions with recommended answers.
+1. **DELEGATE**: Call the Skill tool with "grilling". Expected: one numbered question with a recommended answer, then a pause for the user’s reply.
 
 ## Troubleshooting
 

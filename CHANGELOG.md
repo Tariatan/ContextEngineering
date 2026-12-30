@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.12.30.2]
+
+### Changed
+
+- `grill-me` and `grilling` 2.0.0 ask one question at a time, recommend an answer and wait for the reply before choosing the next question.
+
 ## [2026.12.30.1]
 
 ### Changed

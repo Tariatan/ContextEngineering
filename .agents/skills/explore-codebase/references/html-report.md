@@ -4,7 +4,7 @@ Sections: [Output](#output-contract) · [Narrative](#narrative-and-chapter-contr
 
 ## Output contract
 
-Write one new `codebase-walkthrough-<scope>-<timestamp>.html` file in the OS temporary directory (use the platform's temp-directory API). Sanitize the scope for use in a filename. In an artifact-only environment, use its designated output directory. Do not overwrite existing files.
+Write one new `codebase-walkthrough-<scope>-<timestamp>.html` file to the output location for generated files named in the user's instructions (the prompt first, then global or project CLAUDE.md, AGENTS.md or memory). Expand `~` and environment variables in that path and create the folder if it is missing. If no instruction names a location, or the location is inside the explored repository, use the OS temporary directory (use the platform's temp-directory API). Sanitize the scope for use in a filename. In an artifact-only environment, use its designated output directory. Do not overwrite existing files.
 
 Use embedded CSS, inline SVG and native HTML controls with report-owned JavaScript for meaningful interactions. No CDN, external fonts, remote scripts, network requests, project runtime dependencies or external assets. Escape repository-derived text before inserting into HTML, SVG or embedded data; never interpolate it into executable JavaScript. Render dynamic text with safe DOM APIs (e.g. `textContent`), never evaluate user input. Use synthetic inputs; do not embed real secrets, payloads or production records.
 
@@ -95,7 +95,8 @@ Always include a clickable hierarchical tree of the actual relevant files and di
 - Tree card and detail card side by side at equal width (stacked on narrow screens). Rows show a caret, a small square dot in the area colour (tests, configuration, source, tooling) and the name; hover tints the row, selection is a soft accent pill. Expand/collapse and select directories and files by click or keyboard.
 - The detail card shows the name as its title, a one-line responsibility, important symbols or child areas, and path chips that copy on click. No path text input and no Copy button.
 - Open useful levels initially and preselect a meaningful entry point so the detail card is populated on load.
-- Add a short task-to-file index ("I want to… → open this first") as compact rows of task text followed by path chips, cross-linked to tree entries where practical. Not a bordered table with button-like cells.
+- Add a short task-to-file index ("I want to… → open this first") as compact rows of task text followed by path chips. Not a bordered table with button-like cells.
+- Every task text is a link button: a click scrolls to the repository map, expands the ancestors of the task's first path, selects that tree entry and fills the detail card. Every first path must therefore exist as a tree entry; add the entry to the tree when it is missing. Path chips keep copy on click. The hint line says both: "Click the task text to show it in the repository map. Click a path to copy it."
 
 ## Evidence, reading path and mental model
 
@@ -118,7 +119,7 @@ Before delivery, check all applicable items below; fix failures or disclose unav
 | Trace and lifecycle | Only Previous/Next, arrow keys and clicks move the step; nothing auto-advances; diagram and explanation change together; the failure path is visible in the diagram. |
 | Data flow | One graph with flow filter chips; selecting a flow dims the others. |
 | Simulation | At most three selectors plus one input; changing an input updates the output at once; two verified cases give different correct outputs. |
-| Repository map | Expand/collapse, select a directory and a file; detail card updates with accurate path and responsibility; a path chip copies on click. |
+| Repository map | Expand/collapse, select a directory and a file; detail card updates with accurate path and responsibility; a path chip copies on click. Each task text in the task index selects its tree entry in the map. |
 | Configuration | Where verified variants exist, the flow diagram and grouped comparison table match configuration and code; otherwise the single profile or explicit gap is shown. |
 | Mental model | Final summary and principles are consistent with the source and previous diagrams. |
 | Technical fidelity | Cross-check major nodes, edges, trace steps, rules and variants with source anchors; unknowns are marked. |
